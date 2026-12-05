@@ -1,0 +1,113 @@
+# YomiHub-Plugin-Comic-Manga – mã nguồn bộ tính năng (YomiHub 0.6.8)
+
+Thư mục `source/` là bản sao **mã nguồn bộ tính năng** lấy từ `overlay/` của
+[YomiHub-Project](https://github.com/YomiHub-Project/YomiHub-Project) bản 0.6.8 (cùng đường dẫn tương đối).
+
+- Theo phương án đã chốt (05/12/2026, "Phương án A"): Flutter không nạp được mã Dart mới lúc chạy, nên mã
+  của bộ tính năng nằm trong repo này và được **dựng sẵn vào ứng dụng**; phần **dữ liệu** (`data/`, mô tả trong
+  `manifest.json`) thì ứng dụng tự tải và cập nhật trong *Cài đặt › Bật/Tắt tính năng & Nguồn mở rộng › Plugin tính năng*
+  (kiểm tra kích thước + SHA-256, giữ bản trước để khôi phục).
+- Thư mục `lib/` là giao diện package `.` (`YomiPlugin`) dùng cho các bản sau, khi ứng dụng
+  chuyển sang phụ thuộc trực tiếp vào package này.
+- Bản này đồng bộ một chiều từ YomiHub; sửa mã thì sửa ở `overlay/` của YomiHub-Project rồi đồng bộ lại.
+
+## Tệp (99)
+- `source/lib/modules/manga/archive_reader/models/models.dart`
+- `source/lib/modules/manga/archive_reader/providers/archive_reader_providers.dart`
+- `source/lib/modules/manga/archive_reader/providers/archive_reader_providers.g.dart`
+- `source/lib/modules/manga/detail/chapter_bulk_actions.dart`
+- `source/lib/modules/manga/detail/detail_overflow_actions.dart`
+- `source/lib/modules/manga/detail/manga_detail_main.dart`
+- `source/lib/modules/manga/detail/manga_detail_view.dart`
+- `source/lib/modules/manga/detail/manga_details_view.dart`
+- `source/lib/modules/manga/detail/providers/export_metadata.dart`
+- `source/lib/modules/manga/detail/providers/isar_providers.dart`
+- `source/lib/modules/manga/detail/providers/isar_providers.g.dart`
+- `source/lib/modules/manga/detail/providers/per_manga_tri_state_filter.dart`
+- `source/lib/modules/manga/detail/providers/state_providers.dart`
+- `source/lib/modules/manga/detail/providers/state_providers.g.dart`
+- `source/lib/modules/manga/detail/providers/track_state_providers.dart`
+- `source/lib/modules/manga/detail/providers/track_state_providers.g.dart`
+- `source/lib/modules/manga/detail/providers/update_manga_detail_providers.dart`
+- `source/lib/modules/manga/detail/providers/update_manga_detail_providers.g.dart`
+- `source/lib/modules/manga/detail/tv/tv_anime_detail_view.dart`
+- `source/lib/modules/manga/detail/widgets/chapter_filter_list_tile_widget.dart`
+- `source/lib/modules/manga/detail/widgets/chapter_list_tile_widget.dart`
+- `source/lib/modules/manga/detail/widgets/chapter_sort_list_tile_widget.dart`
+- `source/lib/modules/manga/detail/widgets/custom_floating_action_btn.dart`
+- `source/lib/modules/manga/detail/widgets/detail_app_bar.dart`
+- `source/lib/modules/manga/detail/widgets/detail_banner.dart`
+- `source/lib/modules/manga/detail/widgets/download_quick_menu.dart`
+- `source/lib/modules/manga/detail/widgets/expandable_text.dart`
+- `source/lib/modules/manga/detail/widgets/manga_cover_viewer.dart`
+- `source/lib/modules/manga/detail/widgets/manga_info_header.dart`
+- `source/lib/modules/manga/detail/widgets/migrate_screen.dart`
+- `source/lib/modules/manga/detail/widgets/readmore.dart`
+- `source/lib/modules/manga/detail/widgets/recommendation_screen.dart`
+- `source/lib/modules/manga/detail/widgets/related_screen.dart`
+- `source/lib/modules/manga/detail/widgets/split_chapters_dialog.dart`
+- `source/lib/modules/manga/detail/widgets/tracker_search_widget.dart`
+- `source/lib/modules/manga/detail/widgets/tracker_widget.dart`
+- `source/lib/modules/manga/detail/widgets/tracking_menu.dart`
+- `source/lib/modules/manga/detail/widgets/watch_order_screen.dart`
+- `source/lib/modules/manga/download/download_page_widget.dart`
+- `source/lib/modules/manga/download/providers/convert_to_cbz.dart`
+- `source/lib/modules/manga/download/providers/convert_to_cbz.g.dart`
+- `source/lib/modules/manga/download/providers/download_gate.dart`
+- `source/lib/modules/manga/download/providers/download_provider.dart`
+- `source/lib/modules/manga/download/providers/download_provider.g.dart`
+- `source/lib/modules/manga/home/manga_home_screen.dart`
+- `source/lib/modules/manga/home/providers/saved_searches_provider.dart`
+- `source/lib/modules/manga/home/providers/state_provider.dart`
+- `source/lib/modules/manga/home/providers/state_provider.g.dart`
+- `source/lib/modules/manga/home/widget/filter_widget.dart`
+- `source/lib/modules/manga/home/widget/mangas_card_selector.dart`
+- `source/lib/modules/manga/reader/image_view_paged.dart`
+- `source/lib/modules/manga/reader/image_view_vertical.dart`
+- `source/lib/modules/manga/reader/image_view_webtoon.dart`
+- `source/lib/modules/manga/reader/managers/chapter_preload_manager.dart`
+- `source/lib/modules/manga/reader/mixins/chapter_controller_mixin.dart`
+- `source/lib/modules/manga/reader/mixins/chapter_reader_settings_mixin.dart`
+- `source/lib/modules/manga/reader/mixins/reader_gestures.dart`
+- `source/lib/modules/manga/reader/mixins/reader_memory_management.dart`
+- `source/lib/modules/manga/reader/providers/color_filter_provider.dart`
+- `source/lib/modules/manga/reader/providers/color_filter_provider.g.dart`
+- `source/lib/modules/manga/reader/providers/manga_reader_provider.dart`
+- `source/lib/modules/manga/reader/providers/manga_reader_provider.g.dart`
+- `source/lib/modules/manga/reader/providers/push_router.dart`
+- `source/lib/modules/manga/reader/providers/reader_controller_provider.dart`
+- `source/lib/modules/manga/reader/providers/reader_controller_provider.g.dart`
+- `source/lib/modules/manga/reader/reader_view.dart`
+- `source/lib/modules/manga/reader/services/page_navigation_service.dart`
+- `source/lib/modules/manga/reader/subsampling_scale_image_view/src/coordinate_transformer.dart`
+- `source/lib/modules/manga/reader/subsampling_scale_image_view/src/ffi_image_decoder.dart`
+- `source/lib/modules/manga/reader/subsampling_scale_image_view/src/min_subsampling_image_view.dart`
+- `source/lib/modules/manga/reader/subsampling_scale_image_view/src/subsampling_image_painter.dart`
+- `source/lib/modules/manga/reader/subsampling_scale_image_view/src/subsampling_scale_image_view.dart`
+- `source/lib/modules/manga/reader/subsampling_scale_image_view/src/tiling_engine.dart`
+- `source/lib/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart`
+- `source/lib/modules/manga/reader/u_chap_data_preload.dart`
+- `source/lib/modules/manga/reader/utils/double_page_zoom_pan.dart`
+- `source/lib/modules/manga/reader/utils/reader_page_index_math.dart`
+- `source/lib/modules/manga/reader/widgets/auto_scroll_button.dart`
+- `source/lib/modules/manga/reader/widgets/btn_chapter_list_dialog.dart`
+- `source/lib/modules/manga/reader/widgets/chapter_transition_page.dart`
+- `source/lib/modules/manga/reader/widgets/circular_progress_indicator_animate_rotate.dart`
+- `source/lib/modules/manga/reader/widgets/color_filter_widget.dart`
+- `source/lib/modules/manga/reader/widgets/custom_popup_menu_button.dart`
+- `source/lib/modules/manga/reader/widgets/custom_value_indicator_shape.dart`
+- `source/lib/modules/manga/reader/widgets/double_page_view.dart`
+- `source/lib/modules/manga/reader/widgets/image_actions_dialog.dart`
+- `source/lib/modules/manga/reader/widgets/navigation_overlay.dart`
+- `source/lib/modules/manga/reader/widgets/page_indicator.dart`
+- `source/lib/modules/manga/reader/widgets/reader_app_bar.dart`
+- `source/lib/modules/manga/reader/widgets/reader_bottom_bar.dart`
+- `source/lib/modules/manga/reader/widgets/reader_gesture_handler.dart`
+- `source/lib/modules/manga/reader/widgets/reader_interactive_region.dart`
+- `source/lib/modules/manga/reader/widgets/reader_overlays.dart`
+- `source/lib/modules/manga/reader/widgets/reader_page_content.dart`
+- `source/lib/modules/manga/reader/widgets/reader_settings_modal.dart`
+- `source/lib/modules/manga/reader/widgets/transition_view_paged.dart`
+- `source/lib/modules/manga/reader/widgets/transition_view_vertical.dart`
+- `source/lib/yomihub/gif/gif_viewer_screen.dart`
+- `source/lib/yomihub/reader/frank_yomik.dart`

@@ -1,0 +1,14 @@
+{
+  "id": "yomihub-plugin-comic-manga",
+  "name": "YomiHub Plugin Comic & Manga",
+  "version": "0.6.8",
+  "minAppVersion": "0.6.8",
+  "dataFiles": [
+    {
+      "path": "data/comic_presets.json",
+      "size": 340,
+      "sha256": "f3a81f8200e2ed031a944b62f93c5e29b518298982ade25961636fa238ed0d06"
+    }
+  ],
+  "changelog": "Initial Method A split for Comic/Manga reader, archive support, image translation, and merge."
+}

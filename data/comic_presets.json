@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "navigationRoute": "/MangaLibrary",
+  "itemType": "manga",
+  "supportedArchives": [
+    "cbz",
+    "cbr",
+    "zip",
+    "rar",
+    "7z"
+  ],
+  "readerModes": [
+    "paged",
+    "vertical",
+    "webtoon"
+  ],
+  "imageTranslate": {
+    "providers": [
+      "frank_yomik"
+    ],
+    "requireUserConsent": true
+  }
+}
