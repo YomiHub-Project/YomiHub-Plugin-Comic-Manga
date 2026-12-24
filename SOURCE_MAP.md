@@ -1,15 +1,15 @@
-# SOURCE_MAP - YomiHub-Plugin-Comic-Manga (0.7.0)
+# SOURCE_MAP - YomiHub-Plugin-Comic-Manga (0.7.4)
 
 - **Plugin ID:** `yomihub-plugin-comic-manga`
 - **Package Dart:** `yomihub_plugin_comic_manga`
 - **Tên hiển thị (VI):** Truyện tranh (Manga/Manhwa)
 - **Hiển thị trên Android TV (`tvPluginIds`):** Không (ẩn trên TV)
-- **Phiên bản đồng bộ:** `0.7.0` (`minAppVersion`: `0.7.0`)
-- **Thời gian sinh (local):** `2026-12-11 08:50:09 +07:00`
-- **Thời gian sinh (UTC):** `2026-12-11T01:50:09Z`
+- **Phiên bản đồng bộ:** `0.7.4` (`minAppVersion`: `0.7.4`)
+- **Thời gian sinh (local):** `2026-12-24 23:20:07 +07:00`
+- **Thời gian sinh (UTC):** `2026-12-24T16:20:07Z`
 - **Tổng số tệp nguồn:** `107`
-- **Tổng dung lượng:** `1128538` bytes
-- **Ghi chú dữ liệu `manifest_patch_070.json`:** Không tìm thấy thư mục data hiện có; cần tính lại size & sha256 trên repo đích.
+- **Tổng dung lượng:** `1150114` bytes
+- **Ghi chú dữ liệu `manifest_patch_074.json`:** Không tìm thấy thư mục data hiện có; cần tính lại size & sha256 trên repo đích.
 - **Bảo toàn repo đích:** Giữ nguyên `LICENSE` (GPL-3.0) và thư mục `A.I Brain - Second Brain/` khi chép `source/` và `SOURCE_MAP.md` vào repo đích.
 
 | # | Nguồn (`overlay/...`) | Đích (`source/...`) | Kích thước (bytes) | SHA-256 |
@@ -21,10 +21,10 @@
 | 5 | `overlay/lib/modules/manga/detail/chapter_bulk_actions.dart` | `source/lib/modules/manga/detail/chapter_bulk_actions.dart` | 449 | `af9c0a3fdca0e0492f50c23d8f4b42d588d258602034c1f9c4900bbf792c877a` |
 | 6 | `overlay/lib/modules/manga/detail/detail_overflow_actions.dart` | `source/lib/modules/manga/detail/detail_overflow_actions.dart` | 3382 | `9d836917868d872a6107a212c2d0af936ee2b09fdfae85f8125148ccdd6cc53c` |
 | 7 | `overlay/lib/modules/manga/detail/manga_detail_main.dart` | `source/lib/modules/manga/detail/manga_detail_main.dart` | 4499 | `515aa6fa5f9811f6728cef190eedb1410de061bf8a19151243f6b8fca2face9f` |
-| 8 | `overlay/lib/modules/manga/detail/manga_detail_view.dart` | `source/lib/modules/manga/detail/manga_detail_view.dart` | 54875 | `d6b7146e9d61a41eba4f59917a952b6f59e00874fc285635367c23b369be7006` |
+| 8 | `overlay/lib/modules/manga/detail/manga_detail_view.dart` | `source/lib/modules/manga/detail/manga_detail_view.dart` | 56068 | `09e0007590863c9143a9c17189b72cb222531b2bd146f3800f478db3c67466b8` |
 | 9 | `overlay/lib/modules/manga/detail/manga_details_view.dart` | `source/lib/modules/manga/detail/manga_details_view.dart` | 12899 | `6cb4288ef571dcd9b55f264ef3724a47e5b68e03f0136f30f3bc585e754e1440` |
 | 10 | `overlay/lib/modules/manga/detail/providers/export_metadata.dart` | `source/lib/modules/manga/detail/providers/export_metadata.dart` | 2208 | `0b8a1420129d9e92ec73520b6bb72498c96f1bf0bd610e668e38a0fac472f51b` |
-| 11 | `overlay/lib/modules/manga/detail/providers/isar_providers.dart` | `source/lib/modules/manga/detail/providers/isar_providers.dart` | 606 | `f021496c647e0db64fbe9b4e222f5b6f712c79b641e1b6038266cbe57156cedf` |
+| 11 | `overlay/lib/modules/manga/detail/providers/isar_providers.dart` | `source/lib/modules/manga/detail/providers/isar_providers.dart` | 656 | `9cfaf501a3b6817a02d78ca3666598b78f11eb3fbcbb5c1459bb0dac4b09275a` |
 | 12 | `overlay/lib/modules/manga/detail/providers/isar_providers.g.dart` | `source/lib/modules/manga/detail/providers/isar_providers.g.dart` | 4232 | `67e62876367bf2da010b19efa40db045b8a4bf15f5bb5743ff80b2b433cbd597` |
 | 13 | `overlay/lib/modules/manga/detail/providers/per_manga_tri_state_filter.dart` | `source/lib/modules/manga/detail/providers/per_manga_tri_state_filter.dart` | 1645 | `9b814b10ca572af5c8fadd77d6666b40298fafbb73ff9539a9c0544e4f1598f2` |
 | 14 | `overlay/lib/modules/manga/detail/providers/state_providers.dart` | `source/lib/modules/manga/detail/providers/state_providers.dart` | 12041 | `2d9c33bc44f8ac0ca2c1d3efd293ae244d2da164f4611f674b1718ebaad2c465` |
@@ -42,33 +42,33 @@
 | 26 | `overlay/lib/modules/manga/detail/widgets/download_quick_menu.dart` | `source/lib/modules/manga/detail/widgets/download_quick_menu.dart` | 3219 | `56fe15ee5105655d6ad68062d348a433fbdaf924fea8d44e5b47404d5ae23395` |
 | 27 | `overlay/lib/modules/manga/detail/widgets/expandable_text.dart` | `source/lib/modules/manga/detail/widgets/expandable_text.dart` | 16899 | `b7693cfb750aa5cb2bf58bd6665228a7b726d755188c5df912f92664ce0c1971` |
 | 28 | `overlay/lib/modules/manga/detail/widgets/manga_cover_viewer.dart` | `source/lib/modules/manga/detail/widgets/manga_cover_viewer.dart` | 14118 | `bf60c357d7b6b66398ac39aaeeac257deb72b227e741400443a88760f66631bd` |
-| 29 | `overlay/lib/modules/manga/detail/widgets/manga_info_header.dart` | `source/lib/modules/manga/detail/widgets/manga_info_header.dart` | 41850 | `6367d3591085d5a231980e8bfe036bf75287f68756de2745d17764c53bae6768` |
+| 29 | `overlay/lib/modules/manga/detail/widgets/manga_info_header.dart` | `source/lib/modules/manga/detail/widgets/manga_info_header.dart` | 42901 | `a81f39a1e9c5d03e9260a4ab49d52ff71b5c46053426689a08b50628ec2d537c` |
 | 30 | `overlay/lib/modules/manga/detail/widgets/migrate_screen.dart` | `source/lib/modules/manga/detail/widgets/migrate_screen.dart` | 22625 | `fb58a5ddcd923befdd6d583e88c68072c036b58c8298a50735176f6e613e25d0` |
 | 31 | `overlay/lib/modules/manga/detail/widgets/readmore.dart` | `source/lib/modules/manga/detail/widgets/readmore.dart` | 1834 | `348c82160211aeb92e39933d08e200536dd4a8dda4728dab401c47f51b7548d4` |
-| 32 | `overlay/lib/modules/manga/detail/widgets/recommendation_screen.dart` | `source/lib/modules/manga/detail/widgets/recommendation_screen.dart` | 8596 | `6d9c15682f858ab5af8a10d1a19754667c736bd929465ecdb216a9ce01631027` |
+| 32 | `overlay/lib/modules/manga/detail/widgets/recommendation_screen.dart` | `source/lib/modules/manga/detail/widgets/recommendation_screen.dart` | 9201 | `e4141ba12a00ff5fde62ce68fdd417c5cc040de4710c62ad03c60e39d98d39cf` |
 | 33 | `overlay/lib/modules/manga/detail/widgets/related_screen.dart` | `source/lib/modules/manga/detail/widgets/related_screen.dart` | 9970 | `fd8ce8c01104e7423a08b65660278eb47cde8bbc0ad30ebf400ad54400c444fc` |
 | 34 | `overlay/lib/modules/manga/detail/widgets/split_chapters_dialog.dart` | `source/lib/modules/manga/detail/widgets/split_chapters_dialog.dart` | 975 | `b6a201dc11e88d731789a25dd49bdcc7c6db3f74e439e67d07fc366cb65f1896` |
 | 35 | `overlay/lib/modules/manga/detail/widgets/tracker_search_widget.dart` | `source/lib/modules/manga/detail/widgets/tracker_search_widget.dart` | 14082 | `fc27f36e5223f81d5e0f646ddd51aaee61b49912f99b65b37700195ea47bca6d` |
-| 36 | `overlay/lib/modules/manga/detail/widgets/tracker_widget.dart` | `source/lib/modules/manga/detail/widgets/tracker_widget.dart` | 24568 | `2a3549a26c9855672fb5d1542d1531b1b855b4103a90f6017e9422433b9b0d82` |
+| 36 | `overlay/lib/modules/manga/detail/widgets/tracker_widget.dart` | `source/lib/modules/manga/detail/widgets/tracker_widget.dart` | 25223 | `3dad0745e5fb6296900b4e3d5e659353d69499b74546e6fd82cc176f3c2251da` |
 | 37 | `overlay/lib/modules/manga/detail/widgets/tracking_menu.dart` | `source/lib/modules/manga/detail/widgets/tracking_menu.dart` | 6011 | `e9d165fa76aa90630f45a387cfb7d740940e30a5b1142e44cf7f78a20b05e535` |
 | 38 | `overlay/lib/modules/manga/detail/widgets/watch_order_screen.dart` | `source/lib/modules/manga/detail/widgets/watch_order_screen.dart` | 23741 | `068b7da4c9048e0f75e1eacf7a05907a77c76741a69f39851a6e70899673893b` |
 | 39 | `overlay/lib/modules/manga/download/download_page_widget.dart` | `source/lib/modules/manga/download/download_page_widget.dart` | 11037 | `db54be8415ae34fc28869bb7af6e82e14ded1770f360de0aa7189cba41222fe5` |
 | 40 | `overlay/lib/modules/manga/download/providers/convert_to_cbz.dart` | `source/lib/modules/manga/download/providers/convert_to_cbz.dart` | 4649 | `0ce2b51fce0feec65357a93b847b0a8b6a2b44c9316ce814d50e1b959ccc8d23` |
 | 41 | `overlay/lib/modules/manga/download/providers/convert_to_cbz.g.dart` | `source/lib/modules/manga/download/providers/convert_to_cbz.g.dart` | 2873 | `fba53e1b02116b9d264e31a84848962d3f1dd5a80fbd8fc32c33f880bfe9435c` |
-| 42 | `overlay/lib/modules/manga/download/providers/download_gate.dart` | `source/lib/modules/manga/download/providers/download_gate.dart` | 7667 | `ba22ab5037fb801d1a2e46b4d10a9b426e0dbfed3be7dfc923c6f4a993986890` |
-| 43 | `overlay/lib/modules/manga/download/providers/download_provider.dart` | `source/lib/modules/manga/download/providers/download_provider.dart` | 24545 | `d83bfca88b2f0333256f6b615159b24f1545950f622a73102c93a6a8438b6652` |
+| 42 | `overlay/lib/modules/manga/download/providers/download_gate.dart` | `source/lib/modules/manga/download/providers/download_gate.dart` | 8337 | `4978adedb9860e4359a9098b18683447698c477b18fa08f4b70783c46a790b6a` |
+| 43 | `overlay/lib/modules/manga/download/providers/download_provider.dart` | `source/lib/modules/manga/download/providers/download_provider.dart` | 25985 | `07cc0c710edae159e1d232e4eb24575a1ae3dbee8decb1d4dc7383e71fbe544d` |
 | 44 | `overlay/lib/modules/manga/download/providers/download_provider.g.dart` | `source/lib/modules/manga/download/providers/download_provider.g.dart` | 6323 | `9158d158600462e02e99aadfa33160285c8c9edaa4c9acc14bcfe6a4a5340350` |
-| 45 | `overlay/lib/modules/manga/home/manga_home_screen.dart` | `source/lib/modules/manga/home/manga_home_screen.dart` | 48476 | `3dd35cad0456a2c92e1833437625a4143474c29170d2dedaf1df61687a173ffb` |
+| 45 | `overlay/lib/modules/manga/home/manga_home_screen.dart` | `source/lib/modules/manga/home/manga_home_screen.dart` | 50544 | `9e796ede0959538df8fae151802f01bcb71e8226bab659eb9630da0f15dda0c2` |
 | 46 | `overlay/lib/modules/manga/home/providers/saved_searches_provider.dart` | `source/lib/modules/manga/home/providers/saved_searches_provider.dart` | 1904 | `c367cbc481d2fcdd37c303027fb0404e5d9395516a84e3a7f3df3c6606928c30` |
 | 47 | `overlay/lib/modules/manga/home/providers/state_provider.dart` | `source/lib/modules/manga/home/providers/state_provider.dart` | 555 | `4bf6076fecd32ef2a1a016a10413aef1b20f9ac664d4173d43892e2cb72ec150` |
 | 48 | `overlay/lib/modules/manga/home/providers/state_provider.g.dart` | `source/lib/modules/manga/home/providers/state_provider.g.dart` | 1828 | `9efdc720ef0ad01eda03ae778d196f3e511197aaf81461ae3b01c99821bc2d6c` |
 | 49 | `overlay/lib/modules/manga/home/widget/filter_widget.dart` | `source/lib/modules/manga/home/widget/filter_widget.dart` | 6200 | `630f4c98b06b8bda80f313be397d7a2af1c5d7851c1b0e13efdfe4b9fbb3e6e9` |
-| 50 | `overlay/lib/modules/manga/home/widget/mangas_card_selector.dart` | `source/lib/modules/manga/home/widget/mangas_card_selector.dart` | 3932 | `6e6896e40dfd085c1716a7f614f41533b3c7fe5d6805fe9d298165da0ed2ee1b` |
+| 50 | `overlay/lib/modules/manga/home/widget/mangas_card_selector.dart` | `source/lib/modules/manga/home/widget/mangas_card_selector.dart` | 3932 | `bf3a744ef3ab007a336e81a0884abb6bd9ed632898775754f194b4c7a1da64b2` |
 | 51 | `overlay/lib/modules/manga/reader/image_view_paged.dart` | `source/lib/modules/manga/reader/image_view_paged.dart` | 11249 | `290490ff64804991ae29300f1ee57a516585ca44f349879df262de3a4b4690e9` |
 | 52 | `overlay/lib/modules/manga/reader/image_view_vertical.dart` | `source/lib/modules/manga/reader/image_view_vertical.dart` | 2053 | `7c503e1a42be9432bfabefd5a7a7f73ec50f0c72c7b479685aea87873db6e729` |
 | 53 | `overlay/lib/modules/manga/reader/image_view_webtoon.dart` | `source/lib/modules/manga/reader/image_view_webtoon.dart` | 22367 | `65a709c958310dae46d74217d17b00ba085edd23d3864120d7d02f937a16d87a` |
 | 54 | `overlay/lib/modules/manga/reader/managers/chapter_preload_manager.dart` | `source/lib/modules/manga/reader/managers/chapter_preload_manager.dart` | 13146 | `bd216092a04f023ed35ecb8d5b92a496cde9edbf43799dfd78f632bba4ca786a` |
-| 55 | `overlay/lib/modules/manga/reader/mixins/chapter_controller_mixin.dart` | `source/lib/modules/manga/reader/mixins/chapter_controller_mixin.dart` | 6442 | `d37ffab482746506a5b890d9c68fcc66f6b660f1ca4987013bfd9a831570852e` |
+| 55 | `overlay/lib/modules/manga/reader/mixins/chapter_controller_mixin.dart` | `source/lib/modules/manga/reader/mixins/chapter_controller_mixin.dart` | 7165 | `ca9e913a9a4cb864dbcf893a163d3a044c0147f8f75a7e704753f69f7b1621ce` |
 | 56 | `overlay/lib/modules/manga/reader/mixins/chapter_reader_settings_mixin.dart` | `source/lib/modules/manga/reader/mixins/chapter_reader_settings_mixin.dart` | 5113 | `0f36396e8f48bc273420db8a7eb2c7ebd4e72838fcdf2b21e71213dd7dc22376` |
 | 57 | `overlay/lib/modules/manga/reader/mixins/reader_gestures.dart` | `source/lib/modules/manga/reader/mixins/reader_gestures.dart` | 3281 | `41ebc76e1dea2c64c7e05ea53c7f48eef408d6232b28693db6de64ca98baa45c` |
 | 58 | `overlay/lib/modules/manga/reader/mixins/reader_memory_management.dart` | `source/lib/modules/manga/reader/mixins/reader_memory_management.dart` | 3783 | `9ca868d5f662fa5c2fe6b5e66383dddc7477699eac5e24639d31d3e02f5389d8` |
@@ -76,10 +76,10 @@
 | 60 | `overlay/lib/modules/manga/reader/providers/color_filter_provider.g.dart` | `source/lib/modules/manga/reader/providers/color_filter_provider.g.dart` | 4911 | `830efd348f5e712dc31f34f591769be24edda994df607d3bdb411801d9d7589c` |
 | 61 | `overlay/lib/modules/manga/reader/providers/manga_reader_provider.dart` | `source/lib/modules/manga/reader/providers/manga_reader_provider.dart` | 788 | `bdec1b5c033c366a025ba39a92073645296b33fe0b4bb9033232e1bf7796fd85` |
 | 62 | `overlay/lib/modules/manga/reader/providers/manga_reader_provider.g.dart` | `source/lib/modules/manga/reader/providers/manga_reader_provider.g.dart` | 2223 | `83f0b7fd128755ddd2359488646bab3bf5e2f74b242637cc65d28e755fd38cda` |
-| 63 | `overlay/lib/modules/manga/reader/providers/push_router.dart` | `source/lib/modules/manga/reader/providers/push_router.dart` | 1459 | `20eda07da9a83cad01bae59fd9458da49a5950fa846d6adec5f711da1c42bc5c` |
+| 63 | `overlay/lib/modules/manga/reader/providers/push_router.dart` | `source/lib/modules/manga/reader/providers/push_router.dart` | 3970 | `c4dd2381f9b640bc947f5a3c80d21d50cc29ec584ba7a7d3c8cdbec053d20b30` |
 | 64 | `overlay/lib/modules/manga/reader/providers/reader_controller_provider.dart` | `source/lib/modules/manga/reader/providers/reader_controller_provider.dart` | 7411 | `13d6173daf3d394076f3cf44aa76d71b7fd4a175e5f64dc8e0c06c705df71fd4` |
 | 65 | `overlay/lib/modules/manga/reader/providers/reader_controller_provider.g.dart` | `source/lib/modules/manga/reader/providers/reader_controller_provider.g.dart` | 5052 | `37e97cc67ffa8c9faa944e4138fa0e43a643b463ded9bd1a6ad1a5c6b86bf90f` |
-| 66 | `overlay/lib/modules/manga/reader/reader_view.dart` | `source/lib/modules/manga/reader/reader_view.dart` | 69175 | `50390b337ceebb38838571f41ef3daa69f9fd0843f048a79d13e9862ef44c6d7` |
+| 66 | `overlay/lib/modules/manga/reader/reader_view.dart` | `source/lib/modules/manga/reader/reader_view.dart` | 71677 | `ff21d7e82ce91f73d228d158bcd7c443385233d240c76f207fecdd59bd80cd60` |
 | 67 | `overlay/lib/modules/manga/reader/services/page_navigation_service.dart` | `source/lib/modules/manga/reader/services/page_navigation_service.dart` | 5326 | `c4d3a9803da8637c3a72665570fd889c850027058d2feaf32cb803690b72c133` |
 | 68 | `overlay/lib/modules/manga/reader/subsampling_scale_image_view/src/coordinate_transformer.dart` | `source/lib/modules/manga/reader/subsampling_scale_image_view/src/coordinate_transformer.dart` | 2929 | `c694d30a7e0563e779a8449d05a6cf03f44fa204a6deef98b080f066d0b6681b` |
 | 69 | `overlay/lib/modules/manga/reader/subsampling_scale_image_view/src/ffi_image_decoder.dart` | `source/lib/modules/manga/reader/subsampling_scale_image_view/src/ffi_image_decoder.dart` | 40825 | `3cc2d687d11a56c12a78f7694883485bcb386da8917312f52f3525ab6c32df49` |
@@ -90,9 +90,9 @@
 | 74 | `overlay/lib/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart` | `source/lib/modules/manga/reader/subsampling_scale_image_view/subsampling_scale_image_view.dart` | 180 | `f3ca55ae2c9b2500237bf4f35d1ee20703afb62e0769846c18820964c89e2705` |
 | 75 | `overlay/lib/modules/manga/reader/u_chap_data_preload.dart` | `source/lib/modules/manga/reader/u_chap_data_preload.dart` | 2135 | `607408636a52bb727e1fe71709d7dcbab4491a98af3d114bc6b3fa3f98bf6fae` |
 | 76 | `overlay/lib/modules/manga/reader/utils/double_page_zoom_pan.dart` | `source/lib/modules/manga/reader/utils/double_page_zoom_pan.dart` | 3548 | `4ba94272a40213969817da638f96b5b5bc8abbc18f838daea684441e581a83c2` |
-| 77 | `overlay/lib/modules/manga/reader/utils/reader_page_index_math.dart` | `source/lib/modules/manga/reader/utils/reader_page_index_math.dart` | 8548 | `2a7fcb9d387dcfa77e01c58bf4b4c9ee4a8793824c1278927034f442ad75c321` |
+| 77 | `overlay/lib/modules/manga/reader/utils/reader_page_index_math.dart` | `source/lib/modules/manga/reader/utils/reader_page_index_math.dart` | 8776 | `87dbc8e3a0ffbf6d949ef7ea8101926c1b685fb2d5698b8c13bcd793c3a0a1c1` |
 | 78 | `overlay/lib/modules/manga/reader/widgets/auto_scroll_button.dart` | `source/lib/modules/manga/reader/widgets/auto_scroll_button.dart` | 1872 | `96f6190756c6e7574bd1c0e343533f0625461283d75f560bd3ffb52962bd2971` |
-| 79 | `overlay/lib/modules/manga/reader/widgets/btn_chapter_list_dialog.dart` | `source/lib/modules/manga/reader/widgets/btn_chapter_list_dialog.dart` | 16831 | `b666b98cc6d1a997bffd7c53f3c28617cfd2a560f4bbcdc6e90aae1f526d2e96` |
+| 79 | `overlay/lib/modules/manga/reader/widgets/btn_chapter_list_dialog.dart` | `source/lib/modules/manga/reader/widgets/btn_chapter_list_dialog.dart` | 20924 | `6bc6173b809d4e7bc6d70647277be0b3f1f245670fab09fb6710070f5aa266dd` |
 | 80 | `overlay/lib/modules/manga/reader/widgets/chapter_transition_page.dart` | `source/lib/modules/manga/reader/widgets/chapter_transition_page.dart` | 11434 | `6fd62a07dd5096f8038a5568fa0a40e758d6efebbbe77bfb3f63267b2a7e7df2` |
 | 81 | `overlay/lib/modules/manga/reader/widgets/circular_progress_indicator_animate_rotate.dart` | `source/lib/modules/manga/reader/widgets/circular_progress_indicator_animate_rotate.dart` | 1817 | `ce596df510a517fdebcacf4bd47849d9121c34a734edfee1b71d57cbfce421bd` |
 | 82 | `overlay/lib/modules/manga/reader/widgets/color_filter_widget.dart` | `source/lib/modules/manga/reader/widgets/color_filter_widget.dart` | 7044 | `430fa5f6e4fbba83b64f2f4b88c00b63df7e47216e9e34457eb84d812fbe5f8c` |
@@ -102,22 +102,22 @@
 | 86 | `overlay/lib/modules/manga/reader/widgets/image_actions_dialog.dart` | `source/lib/modules/manga/reader/widgets/image_actions_dialog.dart` | 7036 | `34152080c3b6e897bb6a333598022cf879f4fe4b30a0d72ed24bcc6157fb3afc` |
 | 87 | `overlay/lib/modules/manga/reader/widgets/navigation_overlay.dart` | `source/lib/modules/manga/reader/widgets/navigation_overlay.dart` | 5682 | `bb9c799f609da99236fc65beed27eec1105b631518e6719b5b6140b725491fa6` |
 | 88 | `overlay/lib/modules/manga/reader/widgets/page_indicator.dart` | `source/lib/modules/manga/reader/widgets/page_indicator.dart` | 2066 | `feb65240716d820d4e6501d81e3432e4ab1f707bcad3b6d54b0f61ed64837805` |
-| 89 | `overlay/lib/modules/manga/reader/widgets/reader_app_bar.dart` | `source/lib/modules/manga/reader/widgets/reader_app_bar.dart` | 5708 | `f56e8026d91062ac149fa39e995ca53cc070a2c00e61b143ad2234d809e279c9` |
+| 89 | `overlay/lib/modules/manga/reader/widgets/reader_app_bar.dart` | `source/lib/modules/manga/reader/widgets/reader_app_bar.dart` | 5973 | `17075dc9a3ade88c0298c299aa8a26a0644ee9871203d6d0a1f0d02c0ebb687d` |
 | 90 | `overlay/lib/modules/manga/reader/widgets/reader_bottom_bar.dart` | `source/lib/modules/manga/reader/widgets/reader_bottom_bar.dart` | 15669 | `21de9d5b9731ffae269a5110b3251d86d4ca8b0342acd1e86796ea9fdc875c2d` |
 | 91 | `overlay/lib/modules/manga/reader/widgets/reader_gesture_handler.dart` | `source/lib/modules/manga/reader/widgets/reader_gesture_handler.dart` | 11976 | `ee25d46f9643ea90fafe335bb8c77a68b3887bcd1fbd3ae16e1752dd5ecd30b7` |
 | 92 | `overlay/lib/modules/manga/reader/widgets/reader_interactive_region.dart` | `source/lib/modules/manga/reader/widgets/reader_interactive_region.dart` | 2701 | `f924493a9f5126db8dec1abdf8da4272c889c10d2a4531620bc7ae56b59464ad` |
 | 93 | `overlay/lib/modules/manga/reader/widgets/reader_overlays.dart` | `source/lib/modules/manga/reader/widgets/reader_overlays.dart` | 3368 | `346b483faf43171881ddf02b75ef2269b5c789360f78a7bc616e900ae57d187a` |
 | 94 | `overlay/lib/modules/manga/reader/widgets/reader_page_content.dart` | `source/lib/modules/manga/reader/widgets/reader_page_content.dart` | 17434 | `0ad26433af53b857540dfed2f0f5e655ac186b51ff297322b6b2de66b1fe96c3` |
-| 95 | `overlay/lib/modules/manga/reader/widgets/reader_settings_modal.dart` | `source/lib/modules/manga/reader/widgets/reader_settings_modal.dart` | 42451 | `37e04f7b57e9dea175aa880ee6a29bff6077b7936fd734034abe8b12f7c68673` |
+| 95 | `overlay/lib/modules/manga/reader/widgets/reader_settings_modal.dart` | `source/lib/modules/manga/reader/widgets/reader_settings_modal.dart` | 43689 | `adb499633c972c7d66970bd742f986ecd2d2b8fcecc2381c65c2352cfe5aa220` |
 | 96 | `overlay/lib/modules/manga/reader/widgets/transition_view_paged.dart` | `source/lib/modules/manga/reader/widgets/transition_view_paged.dart` | 957 | `a2c41c72c375e6b07d83c9cf3562445d0ebec03b279a482ec29081fcdbfb599a` |
 | 97 | `overlay/lib/modules/manga/reader/widgets/transition_view_vertical.dart` | `source/lib/modules/manga/reader/widgets/transition_view_vertical.dart` | 1111 | `3de1964dd814a40898ee19ea6fcbdeeea804910d1dcea72079b0561965ff6ef0` |
-| 98 | `overlay/lib/yomihub/gif/gif_viewer_screen.dart` | `source/lib/yomihub/gif/gif_viewer_screen.dart` | 11705 | `84beaabd2153bc2113952eda9272549f02ba5422fa973bb7a6401a5a59ad6a70` |
-| 99 | `overlay/lib/yomihub/merge/chapter_origins.dart` | `source/lib/yomihub/merge/chapter_origins.dart` | 6714 | `5cbb65a89530b7d4b6e9341f5a4cc6be58eee6cb48081a4fce82858f7260afc8` |
-| 100 | `overlay/lib/yomihub/merge/content_merge_screen.dart` | `source/lib/yomihub/merge/content_merge_screen.dart` | 19332 | `1dfaa3d09a100c76870fc3ef45a853ca0a591275cac2c09bfc0455b532fa2d47` |
+| 98 | `overlay/lib/yomihub/gif/gif_viewer_screen.dart` | `source/lib/yomihub/gif/gif_viewer_screen.dart` | 12139 | `c2eb52cb480ded4f4aa51b21c4c4c6b34718ee5770dbe9d015d4532890359550` |
+| 99 | `overlay/lib/yomihub/merge/chapter_origins.dart` | `source/lib/yomihub/merge/chapter_origins.dart` | 8004 | `40cf8e97a91a59d43977a346ac6249282bd2eee40ea51186ba11e7d68300db89` |
+| 100 | `overlay/lib/yomihub/merge/content_merge_screen.dart` | `source/lib/yomihub/merge/content_merge_screen.dart` | 19604 | `61ecc0551b78d30f5e13bb62b66d8cfc336f70ca94937ecdee98a934d8962eab` |
 | 101 | `overlay/lib/yomihub/merge/extension_merge_screen.dart` | `source/lib/yomihub/merge/extension_merge_screen.dart` | 16498 | `68f0905fe8a641b491c62578d05f1c32cc7671d3919b987117a134fa289c444b` |
 | 102 | `overlay/lib/yomihub/reader/frank_yomik.dart` | `source/lib/yomihub/reader/frank_yomik.dart` | 6181 | `e8584f01969839b5af8cc12f9375976cb531944039e88cab80b1ad0bd3801f1d` |
 | 103 | `overlay/lib/yomihub/reader/image_translate.dart` | `source/lib/yomihub/reader/image_translate.dart` | 21303 | `28c7dd13fe195cee3053a3ce7600e16276f8a9fd063761f9e937a0ebece1437b` |
 | 104 | `overlay/lib/yomihub/reader/page_flip/page_curl_painter.dart` | `source/lib/yomihub/reader/page_flip/page_curl_painter.dart` | 9818 | `26f031016b627aa3a117bd6a82a6b2b2ab4e5b40501497a312c202c6d3fda6a0` |
 | 105 | `overlay/lib/yomihub/reader/page_flip/page_flip_effect.dart` | `source/lib/yomihub/reader/page_flip/page_flip_effect.dart` | 4694 | `c51dd946af33cbfd25ee7a594b7527f7c25f84b3c69bb56989abad0902fa7fd5` |
-| 106 | `overlay/lib/yomihub/reader/page_flip/page_flip_settings_tile.dart` | `source/lib/yomihub/reader/page_flip/page_flip_settings_tile.dart` | 7058 | `fdad0b173a4af1e887d23be83e8a6f72452a8ab7a371de1633d08e5c5a8f0cf0` |
+| 106 | `overlay/lib/yomihub/reader/page_flip/page_flip_settings_tile.dart` | `source/lib/yomihub/reader/page_flip/page_flip_settings_tile.dart` | 7346 | `12145e6d22fdb846036b6e964fdf1761cf04839de0ce2f98cbaf7f5fa3b68898` |
 | 107 | `overlay/lib/yomihub/reader/page_flip/page_flip_view.dart` | `source/lib/yomihub/reader/page_flip/page_flip_view.dart` | 15224 | `4f0aa1f61a3f305e10076a7c198b286a964549d2ce4ac6440b4688981209d761` |

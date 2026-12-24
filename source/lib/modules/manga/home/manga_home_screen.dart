@@ -1,8 +1,10 @@
+import 'package:mangayomi/modules/widgets/yh_radio_group.dart';
 import 'package:mangayomi/yomihub/library/source_attribution.dart';
 import 'package:mangayomi/yomihub/filters/filter_loader.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mangayomi/eval/model/m_manga.dart';
@@ -13,6 +15,7 @@ import 'package:mangayomi/models/source.dart';
 import 'package:mangayomi/repositories/manga_repository.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
 import 'package:mangayomi/modules/manga/home/providers/state_provider.dart';
+import 'package:mangayomi/yomihub/browse/source_overview.dart';
 import 'package:mangayomi/yomihub/filters/filter_sheet.dart';
 import 'package:mangayomi/yomihub/filters/latest_emulation.dart';
 import 'package:mangayomi/yomihub/player/yomi_shorts.dart';
@@ -49,11 +52,15 @@ class MangaHomeScreen extends ConsumerStatefulWidget {
   final bool isSearch;
   final bool isLatest;
   final String query;
+
+  /// 0.7.2: mở bảng Bộ lọc ngay khi vào (nút "Bộ lọc" của trang Mẫu Extension).
+  final bool openFilter;
   const MangaHomeScreen({
     required this.source,
     this.query = "",
     this.isSearch = false,
     this.isLatest = false,
+    this.openFilter = false,
     super.key,
   });
 
@@ -82,28 +89,25 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   late bool isLocal = source.name == "local" && source.lang == "";
   late List<dynamic> filters = isLocal ? [] : getFilterList(source: source);
   final List<MManga> _mangaList = [];
-  late StreamSubscription<List<Manga>> _mangaStreamSub;
-  Map<String, Manga> _libraryIndex = {};
 
-  // 0.6.5: link / normalised-title keys of [_libraryIndex].
-  static String _linkKey(String link) {
-    var l = link.trim().toLowerCase();
-    l = l.replaceFirst(RegExp(r'^https?://(www\.)?'), '');
-    while (l.endsWith('/')) {
-      l = l.substring(0, l.length - 1);
-    }
-    return 'link:$l';
+  /// Results the result filters left out so far (0.7.4: an empty grid gave no
+  /// reason).
+  int _hiddenByFilter = 0;
+
+  void _addResults(List<MManga> page, {bool first = false}) {
+    final shown = YomiFilterStore.apply(page, source, _libraryIndex);
+    if (first) _hiddenByFilter = 0;
+    _hiddenByFilter += page.length - shown.length;
+    _mangaList.addAll(shown);
   }
+  late StreamSubscription<List<Manga>> _mangaStreamSub;
+  YhSourceLibraryIndex _libraryWrapper = YhSourceLibraryIndex(const {});
+  Map<String, Manga> get _libraryIndex => _libraryWrapper.raw;
 
-  static String _nameKey(String name) =>
-      'name:${name.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim()}';
-
-  Manga? _libFor(MManga m) =>
-      _libraryIndex[m.name] ??
-      ((m.link ?? '').isNotEmpty ? _libraryIndex[_linkKey(m.link!)] : null) ??
-      (m.name == null ? null : _libraryIndex[_nameKey(m.name!)]);
+  Manga? _libFor(MManga m) => _libraryWrapper.lookup(m);
   List<TypeMangaSelector> _types(BuildContext context) {
-    final l10n = l10nLocalizations(context)!;
+    final l10n = l10nLocalizations(context);
+    if (l10n == null) return const [];
     return [
       TypeMangaSelector(Icons.favorite, l10n.popular),
       TypeMangaSelector(Icons.new_releases_outlined, l10n.latest),
@@ -116,7 +120,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   Future<MPages?> _loadMore() async {
     MPages? mangaRes;
     if (_isLoading) {
-      if (source.isFullData!) {
+      if (source.isFullData ?? false) {
         await Future.delayed(const Duration(milliseconds: 500));
         _fullDataLength = _fullDataLength + 50;
       } else {
@@ -144,7 +148,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           );
         }
       }
-      if (mangaRes!.list.isNotEmpty) {
+      if (mangaRes != null && mangaRes.list.isNotEmpty) {
         if (mounted) {
           setState(() {
             _page = _page + 1;
@@ -155,6 +159,112 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
     }
 
     return mangaRes;
+  }
+
+  bool _autoFilterDone = false;
+
+  Future<void> _openFilterModal() async {
+    final l10n = context.l10n;
+    if (filters.isEmpty) {
+      filters = filterList;
+    }
+    // YomiHub 0.2.2: the filter menu opens first; the
+    // extension's complete filter list is then loaded
+    // inside it (failures go to the app log)
+    var sheetLoading = !isLocal && YomiFilterLoader.needsLoad(source, filters);
+    String? sheetError;
+    var sheetStarted = false;
+    final result = await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: ref.read(liquidGlassProvider).enabled
+          ? Colors.transparent
+          : null,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) {
+          if (sheetLoading && !sheetStarted) {
+            sheetStarted = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) async {
+              final r = await YomiFilterLoader.loadAll(source, filters);
+              if (r.filters != null) filters = r.filters!;
+              sheetLoading = false;
+              sheetError = r.error;
+              if (context.mounted) setState(() {});
+            });
+          }
+          // 0.6.6 (UI-19): shrink above the keyboard
+          // and keep clear of the gesture bar.
+          // 0.7.0 (A2): no 200 px minimum height, so landscape +
+          // keyboard never pushes Reset/Filter off-screen.
+          final kb = MediaQuery.viewInsetsOf(context).bottom;
+          final avail = MediaQuery.sizeOf(context).height - kb;
+          return Padding(
+            padding: EdgeInsets.only(bottom: kb),
+            child: SafeArea(
+              top: false,
+              child: SizedBox(
+                height: avail > 0 ? avail * 0.85 : 0.0,
+                child: YomiFilterSheet(
+                  source: source,
+                  filters: filters,
+                  loading: sheetLoading,
+                  loadError: sheetError,
+                  resetLabel: l10n.reset,
+                  filterLabel: l10n.filter,
+                  onLoadFilter: () async {
+                    setState(() {
+                      sheetLoading = true;
+                      sheetError = null;
+                    });
+                    final r = await YomiFilterLoader.loadAll(source, filters);
+                    if (r.filters != null) filters = r.filters!;
+                    sheetLoading = false;
+                    sheetError = r.error;
+                    if (context.mounted) setState(() {});
+                  },
+                  onReset: () async {
+                    setState(() {
+                      filters = getFilterList(source: source);
+                    });
+                    // 0.2.1: Reset also reloads filters
+                    // that are still a placeholder
+                    if (YomiFilterRefresh.supports(source) &&
+                        YomiFilterRefresh.needsLoad(filters)) {
+                      final fresh = await YomiFilterRefresh.load(source, force: true);
+                      if (fresh != null && context.mounted) {
+                        setState(() => filters = fresh);
+                      }
+                    }
+                  },
+                  onChanged: (values) => setState(() => filters = values),
+                  onFilter: () => Navigator.pop(context, 'filter'),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+    if (result == 'filter') {
+      _mangaList.clear();
+      if (mounted) {
+        setState(() {
+          _selectedIndex = 2;
+          _isFiltering = true;
+          _page = 1;
+          _isLoading = false;
+        });
+      }
+
+      _getManga = ref.refresh(
+        searchProvider(
+          source: source,
+          query: _query,
+          page: 1,
+          filterList: filters,
+        ),
+      );
+    }
   }
 
   @override
@@ -169,6 +279,12 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
         _selectedIndex = 2;
         _isFiltering = true;
       }
+    }
+    if (widget.openFilter && !_autoFilterDone) {
+      _autoFilterDone = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_openFilterModal());
+      });
     }
     // YomiHub 0.2.1: placeholder filters ("Tap 'Reset' to load filters")
     // are loaded in the background a few seconds after the source opens
@@ -187,28 +303,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
         .listen((mangas) {
           if (mounted) {
             setState(() {
-              _libraryIndex = {};
-              for (final m in mangas.where(
-                (e) => e.sourceId == null || e.sourceId == source.id,
-              )) {
-                if (m.name == null) continue;
-                // 0.6.5 (YomiHub Update mục 3): series added to a category
-                // lost their "in library" mark when the source returned the
-                // title slightly differently (case, spaces) – also index by
-                // the series link and by a normalised title.
-                for (final key in [
-                  m.name!,
-                  if ((m.link ?? '').isNotEmpty) _linkKey(m.link!),
-                  _nameKey(m.name!),
-                ]) {
-                  final existing = _libraryIndex[key];
-                  // Prefer the record with the lower id (first inserted = real entry).
-                  // Guards against pre-existing duplicate records in the DB.
-                  if (existing == null || m.id! < existing.id!) {
-                    _libraryIndex[key] = m;
-                  }
-                }
-              }
+              _libraryWrapper = YhSourceLibraryIndex.build(mangas, source.id);
             });
           }
         });
@@ -222,10 +317,12 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
     _textEditingController.dispose();
     _searchFieldFocus.dispose();
     _postSearchFocus.dispose();
+    _searchButtonFocus.dispose();
     super.dispose();
   }
 
   void _onScroll() {
+    if (!_scrollController.hasClients) return;
     if (_scrollController.position.pixels ==
         _scrollController.position.maxScrollExtent) {
       if (_mangaList.isNotEmpty &&
@@ -233,14 +330,21 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           !_isLoading &&
           !(_getManga?.isLoading ?? false)) {
         setState(() => _isLoading = true);
-        _loadMore().then((value) {
-          if (mounted && value != null) {
-            setState(() {
-              _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
-              _isLoading = false;
-            });
-          }
-        });
+        _loadMore().then(
+          (value) {
+            if (mounted) {
+              setState(() {
+                if (value != null) {
+                  _addResults(value.list);
+                }
+                _isLoading = false;
+              });
+            }
+          },
+          onError: (_) {
+            if (mounted) setState(() => _isLoading = false);
+          },
+        );
       }
     }
   }
@@ -269,9 +373,12 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           ),
           TextButton(
             onPressed: () {
-              ref
-                  .read(savedSearchesProvider.notifier)
-                  .add(source.id!, controller.text, query);
+              final sourceId = source.id;
+              if (sourceId != null) {
+                ref
+                    .read(savedSearchesProvider.notifier)
+                    .add(sourceId, controller.text, query);
+              }
               Navigator.pop(ctx);
             },
             child: Text(context.l10n.save),
@@ -312,9 +419,14 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   ),
                   trailing: IconButton(
                     icon: const Icon(Icons.delete_outline),
-                    onPressed: () => ref
-                        .read(savedSearchesProvider.notifier)
-                        .remove(source.id!, s.name),
+                    onPressed: () {
+                      final sourceId = source.id;
+                      if (sourceId != null) {
+                        ref
+                            .read(savedSearchesProvider.notifier)
+                            .remove(sourceId, s.name);
+                      }
+                    },
                   ),
                   onTap: () {
                     Navigator.pop(ctx);
@@ -345,6 +457,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
   // Latest (which, on revert, would re-select and close the search field).
   final _searchFieldFocus = FocusNode();
   final _postSearchFocus = FocusNode();
+  final _searchButtonFocus = FocusNode();
   late String _query = widget.query;
   late bool _isSearch = widget.isSearch;
   AsyncValue<MPages?>? _getManga;
@@ -403,6 +516,8 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
       _getManga = ref.watch(getLatestUpdatesProvider(source: source, page: 1));
     } else if (_selectedIndex == 0 && _query.isEmpty) {
       _getManga = ref.watch(getPopularProvider(source: source, page: 1));
+    } else {
+      _getManga ??= ref.watch(getPopularProvider(source: source, page: 1));
     }
     final l10n = context.l10n;
     final displayType = ref.watch(mangaHomeDisplayTypeStateProvider);
@@ -424,16 +539,34 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                         ? "${source.name}"
                         : "${context.l10n.local_source} ${source.itemType.localized(context.l10n)}",
                   ),
-                  source.notes != null && source.notes!.isNotEmpty
+                  (source.notes?.isNotEmpty ?? false)
                       ? SizedBox(
                           height: 20,
-                          child: Marquee(
-                            text: l10n.extension_notes(trNotes(source.notes!)),
-                            style: const TextStyle(fontSize: 12),
-                            blankSpace: 40.0,
-                            velocity: 30.0,
-                            pauseAfterRound: const Duration(seconds: 1),
-                            startPadding: 10.0,
+                          child: LayoutBuilder(
+                            builder: (context, constraints) {
+                              final notesStr = l10n.extension_notes(
+                                trNotes(source.notes ?? ''),
+                              );
+                              // Guard against zero/tiny constraints where Marquee's
+                              // ScrollPosition.minScrollExtent can still be null.
+                              if (!constraints.hasBoundedWidth ||
+                                  constraints.maxWidth <= 24) {
+                                return Text(
+                                  notesStr,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontSize: 12),
+                                );
+                              }
+                              return Marquee(
+                                text: notesStr,
+                                style: const TextStyle(fontSize: 12),
+                                blankSpace: 40.0,
+                                velocity: 30.0,
+                                pauseAfterRound: const Duration(seconds: 1),
+                                startPadding: 10.0,
+                              );
+                            },
                           ),
                         )
                       : Container(),
@@ -499,6 +632,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   focusNode: _searchFieldFocus,
                 )
               : IconButton(
+                  focusNode: _searchButtonFocus,
                   splashRadius: 20,
                   onPressed: () {
                     setState(() {
@@ -568,11 +702,13 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                 return [
                   PopupMenuItem<int>(
                     value: 0,
-                    child: RadioGroup(
+                    child: YhRadioGroup(
                       groupValue: displayType,
                       onChanged: (a) {
                         context.pop();
-                        displayTypeNotifier.setMangaHomeDisplayType(a!);
+                        if (a != null) {
+                          displayTypeNotifier.setMangaHomeDisplayType(a);
+                        }
                       },
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -677,7 +813,15 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           preferredSize: Size.fromHeight(AppBar().preferredSize.height * 0.8),
           child: Column(
             children: [
-              SizedBox(
+              CallbackShortcuts(
+                // 0.7.4: Up went to the back button, the nearest one above.
+                bindings: {
+                  if (isTv)
+                    const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
+                        (_isSearch ? _searchFieldFocus : _searchButtonFocus)
+                            .requestFocus(),
+                },
+                child: SizedBox(
                 width: context.width(1),
                 height: 45,
                 child: SuperListView.builder(
@@ -729,110 +873,12 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                           }
                           return;
                         }
-                        if (filters.isEmpty) {
-                          filters = filterList;
-                        }
                         if (index == 2) {
-                          // YomiHub 0.2.2: the filter menu opens first; the
-                          // extension's complete filter list is then loaded
-                          // inside it (failures go to the app log)
-                          var sheetLoading = !isLocal && YomiFilterLoader.needsLoad(source, filters);
-                          String? sheetError;
-                          var sheetStarted = false;
-                          final result = await showModalBottomSheet(
-                            context: context,
-                            isScrollControlled: true,
-                            backgroundColor: ref.read(liquidGlassProvider).enabled
-                                ? Colors.transparent
-                                : null,
-                            builder: (context) => StatefulBuilder(
-                              builder: (context, setState) {
-                                if (sheetLoading && !sheetStarted) {
-                                  sheetStarted = true;
-                                  WidgetsBinding.instance.addPostFrameCallback((_) async {
-                                    final r = await YomiFilterLoader.loadAll(source, filters);
-                                    if (r.filters != null) filters = r.filters!;
-                                    sheetLoading = false;
-                                    sheetError = r.error;
-                                    if (context.mounted) setState(() {});
-                                  });
-                                }
-                                // 0.6.6 (UI-19): shrink above the keyboard
-                                // and keep clear of the gesture bar.
-                                // 0.7.0 (A2): no 200 px minimum height, so landscape +
-                                // keyboard never pushes Reset/Filter off-screen.
-                                final kb = MediaQuery.viewInsetsOf(context).bottom;
-                                final avail = MediaQuery.sizeOf(context).height - kb;
-                                return Padding(
-                                  padding: EdgeInsets.only(bottom: kb),
-                                  child: SafeArea(
-                                  top: false,
-                                  child: SizedBox(
-                                  height: avail > 0 ? avail * 0.85 : 0.0,
-                                  child: YomiFilterSheet(
-                                    source: source,
-                                    filters: filters,
-                                    loading: sheetLoading,
-                                    loadError: sheetError,
-                                    resetLabel: l10n.reset,
-                                    filterLabel: l10n.filter,
-                                    onLoadFilter: () async {
-                                      setState(() {
-                                        sheetLoading = true;
-                                        sheetError = null;
-                                      });
-                                      final r = await YomiFilterLoader.loadAll(source, filters);
-                                      if (r.filters != null) filters = r.filters!;
-                                      sheetLoading = false;
-                                      sheetError = r.error;
-                                      if (context.mounted) setState(() {});
-                                    },
-                                    onReset: () async {
-                                      setState(() {
-                                        filters = getFilterList(source: source);
-                                      });
-                                      // 0.2.1: Reset also reloads filters
-                                      // that are still a placeholder
-                                      if (YomiFilterRefresh.supports(source) &&
-                                          YomiFilterRefresh.needsLoad(filters)) {
-                                        final fresh = await YomiFilterRefresh.load(source, force: true);
-                                        if (fresh != null && context.mounted) {
-                                          setState(() => filters = fresh);
-                                        }
-                                      }
-                                    },
-                                    onChanged: (values) =>
-                                        setState(() => filters = values),
-                                    onFilter: () =>
-                                        Navigator.pop(context, 'filter'),
-                                  ),
-                                ),
-                                  ),
-                                );
-                              },
-                            ),
-                          );
-                          if (result == 'filter') {
-                            _mangaList.clear();
-                            if (mounted) {
-                              setState(() {
-                                _selectedIndex = 2;
-                                _isFiltering = true;
-                                _page = 1;
-                                _isLoading = false;
-                              });
-                            }
-
-                            _getManga = ref.refresh(
-                              searchProvider(
-                                source: source,
-                                query: _query,
-                                page: 1,
-                                filterList: filters,
-                              ),
-                            );
-                          }
+                          await _openFilterModal();
                         } else {
+                          if (filters.isEmpty) {
+                            filters = filterList;
+                          }
                           _mangaList.clear();
                           setState(() {
                             _selectedIndex = index;
@@ -849,6 +895,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   },
                 ),
               ),
+              ),
               Container(
                 color: context.primaryColor,
                 height: 0.3,
@@ -858,7 +905,7 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
           ),
         ),
       ),
-      body: _getManga!.isLoading
+      body: (_getManga == null || (_getManga?.isLoading ?? false))
           // Fetching a source page is the app's longest routine wait. Lay out
           // the grid the covers will land in rather than a centred spinner;
           // the list mode has no fixed cell shape to stand in for, so it keeps
@@ -878,8 +925,11 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   ))
           : _getManga!.when(
               data: (data) {
+                if (data == null) {
+                  return Center(child: Text(l10n.no_result));
+                }
                 if (_hasNextPage) {
-                  if (!data!.hasNextPage) {
+                  if (!data.hasNextPage) {
                     if (mounted) {
                       setState(() {
                         _hasNextPage = false;
@@ -887,11 +937,11 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                     }
                   }
                 }
-                if (_mangaList.isEmpty && data!.list.isNotEmpty) {
-                  _mangaList.addAll(YomiFilterStore.apply(data.list, source, _libraryIndex));
+                if (_mangaList.isEmpty && data.list.isNotEmpty) {
+                  _addResults(data.list, first: true);
                 }
                 Widget buildProgressIndicator() {
-                  return !(data!.list.isNotEmpty &&
+                  return !(data.list.isNotEmpty &&
                           (data.hasNextPage || _hasNextPage))
                       ? Container()
                       : _isLoading
@@ -911,20 +961,29 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                               ),
                             ),
                             onPressed: () {
-                              if (!_getManga!.isLoading) {
+                              if (!(_getManga?.isLoading ?? false)) {
                                 if (mounted) {
                                   setState(() {
                                     _isLoading = true;
                                   });
                                 }
-                                _loadMore().then((value) {
-                                  if (mounted && value != null) {
-                                    setState(() {
-                                      _mangaList.addAll(YomiFilterStore.apply(value.list, source, _libraryIndex));
-                                      _isLoading = false;
-                                    });
-                                  }
-                                });
+                                _loadMore().then(
+                                  (value) {
+                                    if (mounted) {
+                                      setState(() {
+                                        if (value != null) {
+                                          _addResults(value.list);
+                                        }
+                                        _isLoading = false;
+                                      });
+                                    }
+                                  },
+                                  onError: (_) {
+                                    if (mounted) {
+                                      setState(() => _isLoading = false);
+                                    }
+                                  },
+                                );
                               }
                             },
                             child: Column(
@@ -945,10 +1004,10 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                         );
                 }
 
-                if (data!.list.isEmpty) {
+                if (data.list.isEmpty) {
                   return Center(child: Text(l10n.no_result));
                 }
-                _length = source.isFullData!
+                _length = (source.isFullData ?? false)
                     ? _fullDataLength
                     : _mangaList.length;
                 _length = (_mangaList.length < _length
@@ -960,6 +1019,17 @@ class _MangaHomeScreenState extends ConsumerState<MangaHomeScreen> {
                   padding: const EdgeInsets.only(top: 10),
                   child: Column(
                     children: [
+                      if (_hiddenByFilter > 0)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                          child: Text(
+                            tr('Bộ lọc kết quả đang ẩn {p0} mục.', {
+                              'p0': _hiddenByFilter,
+                            }),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: context.secondaryColor),
+                          ),
+                        ),
                       Flexible(
                         child: displayType == DisplayType.list
                             ? SuperListViewWidget(
